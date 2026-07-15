@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YouVerse</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#05081f;
+    display:flex;
+    justify-content:center;
+    padding:20px;
+    font-family:'Poppins',sans-serif;
+}
+
+/* MAIN CONTAINER */
+.container{
+    width:393px;
+    min-height:852px;
+    background:linear-gradient(180deg,#05081f,#120c4a,#1b0b5f);
+    border-radius:35px;
+    padding:20px;
+    color:white;
+    position:relative;
+    padding-bottom:120px;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.menu{ font-size:28px; }
+
+.logo{
+    font-family:'Dancing Script',cursive;
+    font-size:40px;
+}
+
+.profile{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:#704cff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:30px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+/* MOODS */
+.moods{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-top:20px;
+}
+
+.mood{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:18px;
+    text-align:center;
+    padding:14px 5px;
+    cursor:pointer;
+    transition:0.3s ease;
+}
+
+.mood:hover{ transform:translateY(-5px); }
+
+.active{
+    box-shadow:0 0 20px rgba(255,180,255,.6);
+}
+
+.mood.jump{ animation:jump .4s ease; }
+
+@keyframes jump{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+    100%{transform:translateY(0);}
+}
+
+.emoji{ font-size:28px; }
+
+.label{
+    margin-top:8px;
+    font-size:14px;
+}
+
+/* QUOTE */
+.quote{
+    margin-top:20px;
+    background:rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    line-height:1.7;
+    font-size:22px;
+}
+
+/* BUTTON */
+.button{
+    width:75%;
+    margin:20px auto 0;
+    padding:15px;
+    text-align:center;
+    border-radius:30px;
+    background:linear-gradient(90deg,#7055ff,#db7dff);
+    font-weight:600;
+    font-size:20px;
+    cursor:pointer;
+}
+
+/* TEXTAREA */
+textarea{
+    width:100%;
+    height:100px;
+    margin-top:10px;
+    border-radius:15px;
+    padding:10px;
+    background:rgba(255,255,255,.05);
+    color:white;
+    border:none;
+    outline:none;
+}
+
+/* SAVED */
+#savedReflection{
+    margin-top:10px;
+    background:rgba(255,255,255,.08);
+    padding:15px;
+    border-radius:15px;
+}
+
+/* NAVBAR */
+.navbar{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    right:20px;
+    background:rgba(255,255,255,.08);
+    border-radius:30px;
+    padding:15px 10px;
+    display:flex;
+    justify-content:space-around;
+}
+
+.nav{
+    text-align:center;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.icon{
+    font-size:22px;
+    margin-bottom:3px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="menu">☰</div>
+        <div class="logo">YouVerse</div>
+        <div class="profile">👤</div>
+    </div>
+
+    <!-- MOOD CARD -->
+    <div class="card">
+
+        <h3>How are you feeling today?</h3>
+
+        <div class="moods">
+
+            <div class="mood active" onclick="selectMood(this,'happy')">
+                <div class="emoji">😊</div>
+                <div class="label">Happy</div>
+            </div>
+
+            <div class="mood" onclick="selectMood(this,'sad')">
+                <div class="emoji">😢</div>
+                <div class="label">Sad</div>
+            </div>
+
+            <div class="mood" onclick="selectMood(this,'calm')">
+                <div class="emoji">🌿</div>
+                <div class="label">Calm</div>
+            </div>
+
+            <div class="mood" onclick="selectMood(this,'angry')">
+                <div class="emoji">😡</div>
+                <div class="label">Angry</div>
+            </div>
+
+        </div>
+
+        <div class="quote" id="quoteBox">"You are glowing from inside 🌞"</div>
+
+<div class="refreshAffirm" onclick="generateAffirmation()">
+</div>
+    </div>
+
+    <!-- REFLECTION -->
+    <div class="card">
+
+        <h3>Today's Reflection</h3>
+
+        <textarea id="reflectionInput" placeholder="Write your thoughts..."></textarea>
+
+        <div class="button" onclick="saveReflection(this)">Save Reflection</div>
+
+        <div id="savedReflection"></div>
+
+        <div class="button" onclick="shareReflection(this)">Share</div>
+
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="nav"><div class="icon">🏠</div>Home</div>
+        <div class="nav"><div class="icon">📝</div>Journal</div>
+        <div class="nav"><div class="icon">💬</div>Affirm</div>
+        <div class="nav"><div class="icon">👤</div>Profile</div>
+    </div>
+
+</div>
+
+<script>
+
+let currentMood = "happy";
+
+const quotes = {
+    happy: [
+        "Your happiness is your superpower ✨",
+        "Smile more, worry less 🌸",
+        "You are glowing from inside 🌞"
+    ],
+    sad: [
+        "It's okay to feel sad 🤍",
+        "Better days are coming 🌙",
+        "You are stronger than you think 💪"
+    ],
+    calm: [
+        "Peace begins within 🌿",
+        "Stay grounded and breathe 🌙",
+        "Calm mind, happy life ✨"
+    ],
+    angry: [
+        "Breathe. It will pass ☁️",
+        "You are in control 💜",
+        "Let go of what hurts 🍃"
+    ]
+};
+
+function selectMood(el, mood){
+    currentMood = mood;
+
+    document.querySelectorAll('.mood')
+    .forEach(m => m.classList.remove('active'));
+
+    el.classList.add('active','jump');
+
+    setTimeout(()=> el.classList.remove('jump'),400);
+
+    generateAffirmation();
+}
+
+function generateAffirmation(){
+    const list = quotes[currentMood];
+    const text = list[Math.floor(Math.random()*list.length)];
+    document.getElementById("quoteBox").innerText = `"${text}"`;
+}
+function generateAffirmation(){
+    const list = quotes[currentMood];
+    const text = list[Math.floor(Math.random()*list.length)];
+
+    const box = document.getElementById("quoteBox");
+
+    box.style.opacity = 0;
+
+    setTimeout(()=>{
+        box.innerText = `"${text}"`;
+        box.style.opacity = 1;
+    },150);
+}
+
+function saveReflection(btn){
+    const input = document.getElementById("reflectionInput");
+    const box = document.getElementById("savedReflection");
+
+    if(input.value.trim()===""){
+        box.innerText = "Write something first 💜";
+        return;
+    }
+
+    box.innerText = "💭 " + input.value;
+}
+
+function shareReflection(btn){
+    const text = document.getElementById("savedReflection").innerText;
+    navigator.clipboard.writeText(text);
+    alert("Copied! Share it 💜");
+}
+
+generateAffirmation();
+
+</script>
+
+</body>
+</html>

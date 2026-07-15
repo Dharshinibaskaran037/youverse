@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouVerse - Affirmations</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0a0b16;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* PHONE FRAME */
+
+.phone{
+    width:390px;
+    height:844px;
+    border-radius:40px;
+    overflow:hidden;
+    position:relative;
+    background:
+    radial-gradient(circle at top,
+    #3b2468 0%,
+    #1a1738 35%,
+    #090b1a 100%);
+    box-shadow:
+        0 0 40px rgba(0,0,0,0.7),
+        inset 0 0 20px rgba(255,255,255,0.05);
+}
+
+/* NOTCH */
+
+.notch{
+    position:absolute;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    width:140px;
+    height:28px;
+    background:#000;
+    border-radius:20px;
+    z-index:100;
+}
+
+/* STARS */
+
+.star{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:0.2;
+        transform:scale(1);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.4);
+    }
+}
+
+.s1{top:70px;left:40px;width:3px;height:3px;}
+.s2{top:150px;left:100px;width:2px;height:2px;}
+.s3{top:100px;left:300px;width:4px;height:4px;}
+.s4{top:250px;left:50px;width:3px;height:3px;}
+.s5{top:300px;left:340px;width:2px;height:2px;}
+.s6{top:420px;left:80px;width:3px;height:3px;}
+.s7{top:500px;left:320px;width:4px;height:4px;}
+.s8{top:650px;left:150px;width:2px;height:2px;}
+
+/* MOON */
+
+.moon{
+    position:absolute;
+    top:70px;
+    right:30px;
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    background:#fff5cc;
+    box-shadow:
+        0 0 30px #fff5cc,
+        0 0 60px #d4b5ff,
+        0 0 100px #8f5fff;
+}
+
+.moon::before{
+    content:'';
+    position:absolute;
+    width:95px;
+    height:95px;
+    border-radius:50%;
+    background:#1a1738;
+    left:28px;
+    top:8px;
+}
+
+/* CLOUDS */
+
+.cloud{
+    position:absolute;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px);
+    border-radius:100px;
+}
+
+.cloud1{
+    width:120px;
+    height:35px;
+    top:170px;
+    right:80px;
+}
+
+.cloud2{
+    width:90px;
+    height:28px;
+    top:210px;
+    right:20px;
+}
+
+/* CONTENT */
+
+.container{
+    padding:60px 25px 100px;
+    position:relative;
+    z-index:2;
+}
+
+.logo{
+    font-size:34px;
+    font-family:cursive;
+    color:white;
+    text-shadow:
+        0 0 15px #d7a7ff,
+        0 0 30px #d7a7ff;
+}
+
+/* GLASS CARD */
+
+.card{
+    margin-top:40px;
+    padding:25px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:
+        0 8px 30px rgba(0,0,0,0.3);
+}
+
+.card-title{
+    color:#e6c3ff;
+    font-size:18px;
+    margin-bottom:15px;
+}
+
+.quote{
+    font-size:22px;
+    line-height:1.5;
+    color:white;
+}
+
+/* AFFIRMATION CARD */
+
+.affirm{
+    margin-top:25px;
+}
+
+.affirm p{
+    font-size:18px;
+    line-height:1.6;
+}
+
+/* MOOD CARD */
+
+.moods{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+}
+
+.mood{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.12);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:26px;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:80px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    color:white;
+    font-size:14px;
+}
+
+.nav-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+}
+
+.icon{
+    font-size:24px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+    <div class="notch"></div>
+
+    <!-- Stars -->
+    <div class="star s1"></div>
+    <div class="star s2"></div>
+    <div class="star s3"></div>
+    <div class="star s4"></div>
+    <div class="star s5"></div>
+    <div class="star s6"></div>
+    <div class="star s7"></div>
+    <div class="star s8"></div>
+
+    <!-- Moon -->
+    <div class="moon"></div>
+
+    <!-- Clouds -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <div class="container">
+
+        <div class="logo">
+            YouVerse
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                ✨ Today's Reflection
+            </div>
+
+            <div class="quote">
+                You are stronger than your fears,
+                brighter than your doubts,
+                and capable of creating the life
+                you dream of.
+            </div>
+        </div>
+
+        <div class="card affirm">
+            <div class="card-title">
+                💜 Today's Affirmation
+            </div>
+
+            <p>
+                I deserve happiness,
+                peace, growth,
+                and unconditional self-love.
+            </p>
+        </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item">
+            <div class="icon">🏠</div>
+            <span>Home</span>
+        </div>
+
+        <div class="nav-item">
+            <div class="icon">📖</div>
+            <span>Journal</span>
+        </div>
+
+        <div class="nav-item">
+            <div class="icon">✨</div>
+            <span>Affirm</span>
+        </div>
+
+        <div class="nav-item">
+            <div class="icon">👤</div>
+            <span>Profile</span>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

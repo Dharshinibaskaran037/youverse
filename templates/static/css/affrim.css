@@ -1,0 +1,329 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#05081f;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+
+    width:393px;
+    min-height:852px;
+
+    background:
+    linear-gradient(
+        180deg,
+        #05081f,
+        #120c4a,
+        #1b0b5f
+    );
+
+    border-radius:35px;
+
+    padding:20px;
+
+    color:white;
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding-bottom:120px;
+}
+
+/* STARS */
+
+.container::before{
+    content:"✦ ✦ ✦ ✦ ✦";
+
+    position:absolute;
+
+    top:20px;
+    left:20px;
+
+    color:#ffd700;
+
+    opacity:.5;
+
+    letter-spacing:40px;
+}
+
+/* HEADER */
+
+.top{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+}
+
+.logo{
+    font-family:
+    'Dancing Script',
+    cursive;
+
+    font-size:40px;
+}
+
+.profile{
+
+    width:55px;
+    height:55px;
+
+    background:
+    rgba(255,255,255,.1);
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:24px;
+}
+
+/* INTRO */
+
+.intro{
+
+    margin-top:20px;
+
+    font-size:24px;
+
+    line-height:1.7;
+
+    color:#ffffffdd;
+
+    margin-bottom:30px;
+}
+
+/* CARD */
+
+.card{
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:
+    blur(15px);
+
+    border-radius:25px;
+
+    padding:25px;
+
+    margin-bottom:20px;
+
+    box-shadow:
+    0 8px 30px
+    rgba(0,0,0,.2);
+}
+
+.card h2{
+
+    font-size:20px;
+
+    margin-bottom:20px;
+}
+
+#affirmation{
+
+    font-size:28px;
+
+    line-height:1.5;
+
+    margin-bottom:20px;
+
+    min-height:100px;
+}
+
+button{
+
+    border:none;
+
+    background:
+    linear-gradient(
+        90deg,
+        #7055ff,
+        #db7dff
+    );
+
+    color:white;
+
+    padding:14px 25px;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* MOOD */
+
+.bigMood{
+
+    font-size:90px;
+
+    text-align:center;
+
+    margin:20px 0;
+}
+
+/* CALENDAR */
+
+.calendar{
+
+    background:
+    rgba(255,255,255,.08);
+
+    border-radius:25px;
+
+    padding:20px;
+
+    margin-bottom:20px;
+}
+
+.calendar h2{
+    margin-bottom:20px;
+}
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(7,1fr);
+
+    gap:10px;
+
+    text-align:center;
+}
+
+.grid div{
+
+    background:
+    rgba(255,255,255,.05);
+
+    border-radius:12px;
+
+    padding:12px 0;
+
+    font-size:22px;
+}
+
+/* STATS */
+
+.stats{
+
+    background:
+    rgba(255,255,255,.08);
+
+    border-radius:25px;
+
+    padding:20px;
+
+    margin-bottom:20px;
+}
+
+.stats h2{
+    margin-bottom:20px;
+}
+
+.numbers{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    text-align:center;
+
+    font-size:26px;
+}
+
+/* NAVBAR */
+
+.navbar{
+
+    position:absolute;
+
+    bottom:20px;
+
+    left:20px;
+
+    right:20px;
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:
+    blur(15px);
+
+    border-radius:30px;
+
+    padding:15px;
+
+    display:flex;
+
+    justify-content:
+    space-around;
+
+    text-align:center;
+
+    font-size:14px;
+}
+
+.navbar div{
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.navbar div:hover{
+
+    transform:
+    translateY(-5px);
+}
+
+/* ANIMATION */
+
+@keyframes glow{
+
+    0%{
+        opacity:.5;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:.5;
+    }
+}
+
+.logo{
+    animation:
+    glow 2s infinite;
+}
